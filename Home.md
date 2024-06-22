@@ -123,9 +123,11 @@ Find all computers domain users can RDP to
 
 BloodHound Installation and Usage 
 
-> * To use BloodHound, you first need to install it on your system. BloodHound is available for download from the official BloodHound Github repository. Depending on your preference, you can choose to download the C#, ps1, or Python version of the tool. 
+> * To use BloodHound, you first need to install it on your system. BloodHound is available for download from the official BloodHound Github repository. Depending on your preference, you can choose to download the C#, ps1, or Python version of the tool.
 
-[Bloodhound](https://github.com/BloodHoundAD/BloodHound/releases) 
+![image](https://github.com/Redfox-Secuirty/BloodHound-Cheat-Sheet/assets/173128884/9cf6da93-5a21-4376-bc4b-b3542c07404e)
+
+[Bloodhound](https://github.com/BloodHoundAD/BloodHound/releases)
 
 > * Once you’ve downloaded BloodHound, you need to start Neo4j, the graph database that BloodHound uses to store data. You can do this by navigating to the BloodHound folder and running the command “Neo4j.bat console”. This will start Neo4j in console mode. 
 
