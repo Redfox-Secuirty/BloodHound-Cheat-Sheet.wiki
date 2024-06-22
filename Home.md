@@ -129,19 +129,17 @@ BloodHound Installation and Usage
 
 > * Once you’ve downloaded BloodHound, you need to start Neo4j, the graph database that BloodHound uses to store data. You can do this by navigating to the BloodHound folder and running the command “Neo4j.bat console”. This will start Neo4j in console mode. 
 
-![image](https://github.com/Redfox-Secuirty/BloodHound-Cheat-Sheet/assets/173128884/e9fc3a76-e00f-44b3-a601-56fd19db1161)
-
-![image](https://github.com/Redfox-Secuirty/BloodHound-Cheat-Sheet/assets/173128884/2340461c-677e-4715-b834-acf757cf117f)
+![image](https://github.com/Redfox-Secuirty/BloodHound-Cheat-Sheet/assets/173128884/8ef7323c-3676-416e-86aa-12d935d9a3a1)
 
 > * Next, you’ll need to run the BloodHound application and connect it to the database. Drag and drop the SharpHound zip file onto the BloodHound interface to do this. This will begin the data import process. Once the data has been imported, you can use the BloodHound interface to visualize the relationships between different entities in your domain. 
 
-![image](https://github.com/Redfox-Secuirty/BloodHound-Cheat-Sheet/assets/173128884/c884d341-7568-41d2-a7ae-6655e840f36d)
+![image](https://github.com/Redfox-Secuirty/BloodHound-Cheat-Sheet/assets/173128884/f9c35867-df24-4b50-b1f3-5bcdd3d54c8a)
 
 > * The BloodHound interface has various features that allow you to analyze the data it collects. The “Analysis” section contains pre-built queries that you can use to explore the data. The “Pathfinding” feature allows you to find potential attack paths between entities. You can click on a node to view details about that entity, and the “Unrolled” items will show parent items. 
 
-![image](https://github.com/Redfox-Secuirty/BloodHound-Cheat-Sheet/assets/173128884/7af1b8d8-7529-4e96-b8b2-5a3a44b5c165)
+![image](https://github.com/Redfox-Secuirty/BloodHound-Cheat-Sheet/assets/173128884/dbf3bc6a-708a-4288-ad9f-fe5ef229affd)
 
-![image](https://github.com/Redfox-Secuirty/BloodHound-Cheat-Sheet/assets/173128884/ff6784f8-3302-4eea-8d39-814d3600c02d)
+![image](https://github.com/Redfox-Secuirty/BloodHound-Cheat-Sheet/assets/173128884/d56cecfd-af2b-4d0e-a7bc-a90e5e51c003)
 
 > * Also, it is really useful in finding all the shortest paths to Domain Admins.
 
