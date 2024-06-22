@@ -78,47 +78,48 @@ Once you’ve collected data using SharpHound, you can utilize BloodHound to vis
 
 Count the LAPS status of all computers 
 
-MATCH (c:Computer) RETURN c.haslaps, COUNT(*) 
+`MATCH (c:Computer) RETURN c.haslaps, COUNT(*)` 
  
 Get a list of all OS versions with a count 
 
-MATCH (c:Computer) RETURN DISTINCT c.operatingsystem, COUNT(c.operatingsystem) 
+`MATCH (c:Computer) RETURN DISTINCT c.operatingsystem, COUNT(c.operatingsystem)` 
  
 Get a list of all OS versions containing ‘Server’ 
 
-MATCH (c:Computer) WHERE c.operatingsystem CONTAINS 'Server' RETURN DISTINCT c.operatingsystem  
+`MATCH (c:Computer) WHERE c.operatingsystem CONTAINS 'Server' RETURN DISTINCT c.operatingsystem`  
 
 Get all Windows 2008 computers and sort by last logon timestamp descending and human-readable
  
-MATCH (c:Computer) WHERE c.operatingsystem CONTAINS '2008' RETURN c.name, c.operatingsystem, datetime({ epochSeconds: toInteger(c.lastlogontimestamp) }) 
-AS rdate ORDER BY rdate DESC  
+`MATCH (c:Computer) WHERE c.operatingsystem CONTAINS '2008' RETURN c.name, c.operatingsystem, datetime({ epochSeconds: toInteger(c.lastlogontimestamp) }) `
+`AS rdate ORDER BY rdate DESC ` 
 
 Get all Domain Admins 
 
-MATCH (g:Group) WHERE g.name =~ "(?i).*DOMAIN ADMINS.*" WITH g MATCH (g)<-[r:MemberOf*1..]-(a) RETURN a.name  
+`MATCH (g:Group) WHERE g.name =~ "(?i).*DOMAIN ADMINS.*" WITH g MATCH (g)<-[r:MemberOf*1..]-(a) RETURN a.name`  
 
 Get active sessions of Domain Admins 
 
-MATCH (u:User)-[:MemberOf*1..]->(g:Group) WHERE g.objectid ENDS WITH '-512' MATCH p = (c:Computer)-[:HasSession]->(u) RETURN c.name, u.name  
+`MATCH (u:User)-[:MemberOf*1..]->(g:Group) WHERE g.objectid ENDS WITH '-512' MATCH p = (c:Computer)-[:HasSession]->(u) RETURN c.name, u.name`  
 
 Find all Kerberoastable users 
 
-MATCH (u:User) WHERE u.hasspn=true RETURN u.name  
+`MATCH (u:User) WHERE u.hasspn=true RETURN u.name`  
 
 Find all AS-REP-roastable users 
 
-MATCH (u:User {dontreqpreauth: true}) RETURN u.name  
+`MATCH (u:User {dontreqpreauth: true}) RETURN u.name`  
 
 Get the local admins to all computers 
 
-MATCH p=(u:User)-[r:AdminTo]->(c:Computer) RETURN u.name, c.name ORDER BY u.name
+`MATCH p=(u:User)-[r:AdminTo]->(c:Computer) RETURN u.name, c.name ORDER BY u.name`
   
 Find all Kerberoastable users with the path to DA 
 
-MATCH (u:User {hasspn:true}) MATCH (g:Group) WHERE g.name CONTAINS 'DOMAIN ADMINS' MATCH p = shortestPath( (u)-[*1..]->(g) ) RETURN p 
+`MATCH (u:User {hasspn:true}) MATCH (g:Group) WHERE g.name CONTAINS 'DOMAIN ADMINS' MATCH p = shortestPath( (u)-[*1..]->(g) ) RETURN p` 
  
 Find all computers domain users can RDP to 
-MATCH p=(g:Group)-[:CanRDP]->(c:Computer) WHERE g.objectid ENDS WITH '-513' RETURN p  
+
+`MATCH p=(g:Group)-[:CanRDP]->(c:Computer) WHERE g.objectid ENDS WITH '-513' RETURN p`  
 
 BloodHound Installation and Usage 
 
